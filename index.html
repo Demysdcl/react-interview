@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReactJS Interview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <svg class="react-atom" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="50" rx="46" ry="18" stroke="#61dafb" stroke-width="4" fill="none" />
+        <ellipse cx="50" cy="50" rx="46" ry="18" stroke="#61dafb" stroke-width="4" fill="none"
+          transform="rotate(60 50 50)" />
+        <ellipse cx="50" cy="50" rx="46" ry="18" stroke="#61dafb" stroke-width="4" fill="none"
+          transform="rotate(120 50 50)" />
+        <circle cx="50" cy="50" r="7" fill="#61dafb" />
+      </svg>
+      <h1><span>React</span>JS Interview</h1>
+    </div>
+    <p class="subtitle">26 questions · Basics · Advanced · Ecosystem · Per-card & full read-aloud</p>
+  </header>
+
+  <!-- Category tabs -->
+  <div class="tabs">
+    <button class="tab active-tab" data-cat="all" onclick="filterCat('all')">
+      <span class="dot" style="background:#e8e8f0"></span> All (26)
+    </button>
+    <button class="tab" data-cat="basics" onclick="filterCat('basics')">
+      <span class="dot" style="background:#61dafb"></span> Basics
+    </button>
+    <button class="tab" data-cat="advanced" onclick="filterCat('advanced')">
+      <span class="dot" style="background:#7c3aed"></span> Advanced
+    </button>
+    <button class="tab" data-cat="ecosystem" onclick="filterCat('ecosystem')">
+      <span class="dot" style="background:#f59e0b"></span> Ecosystem & Libraries
+    </button>
+  </div>
+
+  <!-- Global controls -->
+  <div class="controls">
+    <button class="btn btn-primary" id="btnReadAll" onclick="readAll()">▶ Read All Aloud</button>
+    <button class="btn btn-stop" id="btnStop" onclick="stopReading()" style="display:none">■ Stop</button>
+    <button class="btn btn-ghost" onclick="toggleAll(true)">Expand All</button>
+    <button class="btn btn-ghost" onclick="toggleAll(false)">Collapse All</button>
+    <div class="speed-control">
+      Speed:
+      <select id="speedSelect">
+        <option value="0.8">0.8×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.2">1.2×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar-wrap" id="progressWrap" style="display:none">
+    <div class="progress-info">
+      <span id="progressLabel">Question 1</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Cards container -->
+  <div class="interview" id="interview">
+    <div class="no-tts" id="noTts">Your browser does not support Web Speech API. Use Chrome or Edge.</div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
